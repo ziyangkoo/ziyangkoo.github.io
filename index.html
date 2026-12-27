@@ -93,6 +93,69 @@
             text-decoration-color: currentColor;
         }
 
+        /* One small world per company. Shown while its link is hovered, on screens with a mouse and room for it. */
+        .world {
+            display: none;
+        }
+
+        @media (hover: hover) and (min-width: 1024px) {
+            .world {
+                /* stands behind the words, a little to the right, and always fits the window */
+                --w: min(50vw + 8rem, 96vh);
+                display: block;
+                position: fixed;
+                z-index: -1;
+                left: calc(50vw - 9rem);
+                top: 50%;
+                width: var(--w);
+                aspect-ratio: 872 / 914;
+                transform: translateY(-50%);
+                background: center / contain no-repeat;
+                /* a soft clearing where the words are; the rest of the world stays whole */
+                --clear: radial-gradient(ellipse 34rem 21rem at 1rem calc(50% - 6vh + 1rem), rgb(0 0 0 / 0.06) 44%, rgb(0 0 0 / 0.32) 64%, rgb(0 0 0 / 0.8) 84%, #000);
+                -webkit-mask-image: var(--clear);
+                mask-image: var(--clear);
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity 0.6s ease;
+            }
+
+            .of-phillipcapital {
+                background-image: url('phillipcapital-light.svg');
+            }
+
+            .of-sleekflow {
+                background-image: url('sleekflow-light.svg');
+            }
+
+            .of-healthmetrics {
+                background-image: url('healthmetrics-light.svg');
+            }
+
+            .phillipcapital:hover ~ .of-phillipcapital,
+            .phillipcapital:focus-visible ~ .of-phillipcapital,
+            .sleekflow:hover ~ .of-sleekflow,
+            .sleekflow:focus-visible ~ .of-sleekflow,
+            .healthmetrics:hover ~ .of-healthmetrics,
+            .healthmetrics:focus-visible ~ .of-healthmetrics {
+                opacity: 0.5;
+            }
+        }
+
+        @media (hover: hover) and (min-width: 1024px) and (prefers-color-scheme: dark) {
+            .of-phillipcapital {
+                background-image: url('phillipcapital-dark.svg');
+            }
+
+            .of-sleekflow {
+                background-image: url('sleekflow-dark.svg');
+            }
+
+            .of-healthmetrics {
+                background-image: url('healthmetrics-dark.svg');
+            }
+        }
+
         .socials {
             display: flex;
             gap: 1rem;
@@ -147,8 +210,8 @@
             <h1>Zi Yang Koo</h1>
         </header>
         <main>
-            <p>Software Engineer at <a href="https://www.phillipcapital.com" class="nowrap" target="_blank" rel="noopener noreferrer">PhillipCapital</a>.<br>
-                Previously at <a href="https://sleekflow.io/" target="_blank" rel="noopener noreferrer">SleekFlow</a> and <a href="https://healthmetrics.com/" target="_blank" rel="noopener noreferrer">HealthMetrics</a>.</p>
+            <p>Software Engineer at <a href="https://www.phillipcapital.com" class="nowrap phillipcapital" target="_blank" rel="noopener noreferrer">PhillipCapital</a>.<br>
+                Previously at <a href="https://sleekflow.io/" class="sleekflow" target="_blank" rel="noopener noreferrer">SleekFlow</a> and <a href="https://healthmetrics.com/" class="healthmetrics" target="_blank" rel="noopener noreferrer">HealthMetrics</a>.<span class="world of-phillipcapital" aria-hidden="true"></span><span class="world of-sleekflow" aria-hidden="true"></span><span class="world of-healthmetrics" aria-hidden="true"></span></p>
         </main>
         <nav class="socials" aria-label="Profiles">
             <a href="https://linkedin.com/in/ziyangkoo" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
