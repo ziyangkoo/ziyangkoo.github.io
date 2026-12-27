@@ -9,6 +9,12 @@
     <meta property="og:title" content="Zi Yang Koo · Software Engineer">
     <meta property="og:description" content="Software Engineer at PhillipCapital. Previously at SleekFlow and HealthMetrics.">
     <meta property="og:url" content="https://ziyangkoo.com">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://ziyangkoo.com/share.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Zi Yang Koo, Software Engineer, beside a small drawn city on a round platform">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -140,8 +146,8 @@
             .healthmetrics:hover ~ .of-healthmetrics,
             .healthmetrics:focus-visible ~ .of-healthmetrics {
                 opacity: 0.6;
-                /* arriving: a short pause, then a slow rise */
-                transition: opacity 1.6s ease-in-out 0.15s;
+                /* arriving: shows soon after the pointer lands, then settles softly */
+                transition: opacity 1s cubic-bezier(0.33, 0, 0.4, 1) 0.08s;
             }
         }
 
