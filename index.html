@@ -117,7 +117,8 @@
                 mask-image: var(--clear);
                 opacity: 0;
                 pointer-events: none;
-                transition: opacity 0.6s ease;
+                /* leaving */
+                transition: opacity 1s ease-in-out;
             }
 
             .of-phillipcapital {
@@ -138,7 +139,9 @@
             .sleekflow:focus-visible ~ .of-sleekflow,
             .healthmetrics:hover ~ .of-healthmetrics,
             .healthmetrics:focus-visible ~ .of-healthmetrics {
-                opacity: 0.5;
+                opacity: 0.6;
+                /* arriving: a short pause, then a slow rise */
+                transition: opacity 1.6s ease-in-out 0.15s;
             }
         }
 
